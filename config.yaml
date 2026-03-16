@@ -1,0 +1,58 @@
+data:
+  cif_dir: "data/cif_files"
+  synthetic_fallback: true
+  num_synthetic_samples: 500
+  cutoff_radius: 5.0
+  max_atoms: 20
+  train_val_split: 0.9
+  num_atom_types: 95
+
+  baseline_paths:
+    baseline_cif_dir: "../material_generation-main/generated_materials/cif_files"
+    baseline_analysis_csv: "../material_generation-main/generated_materials/analysis/generated_materials_analysis.csv"
+    baseline_filtered_cifs: "../material_generation-main/mattergen_output/cif_files"
+    baseline_formation_csv: "../material_generation-main/formation_energy_results/formation_energy_estimates.csv"
+
+model:
+  node_input_dim: 95
+  node_hidden_dim: 128
+  edge_hidden_dim: 64
+  num_gnn_layers: 4
+  num_rbf: 64
+  rbf_cutoff: 5.0
+
+  num_timesteps: 1000
+  noise_schedule: "cosine"
+
+  condition_dim: 3
+  condition_embed_dim: 64
+  time_embed_dim: 128
+
+training:
+  epochs: 200
+  batch_size: 32
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  lr_scheduler: "cosine"
+  warmup_epochs: 10
+  grad_clip: 1.0
+
+  w_diffusion: 1.0
+  w_her: 0.1
+  w_stability: 0.05
+  w_synthesis: 0.05
+
+  checkpoint_dir: "checkpoints"
+  checkpoint_interval: 20
+  log_interval: 10
+
+generation:
+  num_samples: 10
+  guidance_scale: 2.0
+  target_delta_g_h: 0.0
+  target_stability: 1.0
+  target_synthesizability: 1.0
+  output_dir: "results/generated_cifs"
+
+visualization:
+  output_dir: "results"
